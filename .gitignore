@@ -1,0 +1,7 @@
+# Model AI (176 MB) melebihi batas 100 MB GitHub — unduh dengan Unduh-Model.bat / unduh-model.sh
+app/models/*.onnx
+app/models/*.part
+
+# Hasil build & dependensi pengembangan
+source/node_modules/
+source/dist/

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f7f7f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <title>Apsersa</title>
+  <meta name="description" content="Apsersa — Aplikasi Serba Bisa: hapus background HD, kompres video & file ke ukuran target, ubah format video ke MP4/WMV, konversi gambar ke WEBP/AVIF, serta Gambar/Word ke PDF dan PDF ke Word, semuanya offline di perangkat Anda." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C7FF2E'/%3E%3Cpath d='M8.5 24 16 7.5 23.5 24' fill='none' stroke='%230A0A0A' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M11.8 18.5h8.4' stroke='%236F7780' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-Dk_e_R1C.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B8uMqSBh.css">
+</head>
+<body>
+  <!-- SVG icon sprite (stroke icons, Lucide-style) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01M8.5 16.4a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8a15 15 0 0 0-11.3-3.8M16.9 12.5a10 10 0 0 1 1.6 1.1M5 12.9a10 10 0 0 1 5.2-2.6M2 2l20 20"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9zM2 9h20M12 22 8 9l4-6 4 6z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v18M8 7l-4 5 4 5M16 7l4 5-4 5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8.5 24 16 7.5 23.5 24" fill="none" stroke="var(--accent-ink)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.8 18.5h8.4" stroke="var(--mark-bar)" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+        <div>
+          <div class="brand__name">Apsersa</div>
+          <div class="brand__tag">Aplikasi Serba Bisa · 100% offline di perangkat Anda</div>
+        </div>
+      </div>
+      <div class="topbar__meta">
+        <span class="chip" title="Tidak ada file yang diunggah ke internet"><svg class="ic"><use href="#i-shield"/></svg>Privat &amp; offline</span>
+        <span class="chip" id="engineChip" title="Akselerasi yang tersedia di browser ini"><svg class="ic"><use href="#i-cpu"/></svg><span>Memeriksa…</span></span>
+        <button class="iconbtn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap"><svg class="ic"><use href="#i-moon"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="wrap tabs" role="tablist" aria-label="Pilih alat">
+    <button role="tab" class="tab" id="tab-bg" aria-controls="panel-bg" aria-selected="true"><svg class="ic"><use href="#i-wand"/></svg><span>Hapus Background</span></button>
+    <button role="tab" class="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-film"/></svg><span>Kompres Video</span></button>
+    <button role="tab" class="tab" id="tab-vconv" aria-controls="panel-vconv" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-repeat"/></svg><span>Ubah Format Video</span></button>
+    <button role="tab" class="tab" id="tab-img" aria-controls="panel-img" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-image"/></svg><span>Konversi Gambar</span></button>
+    <button role="tab" class="tab" id="tab-comp" aria-controls="panel-comp" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-shrink"/></svg><span>Kompres File</span></button>
+    <button role="tab" class="tab" id="tab-doc" aria-controls="panel-doc" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-file"/></svg><span>Konversi Dokumen</span></button>
+  </nav>
+
+  <main id="main" class="wrap">
+    <div id="isoBanner" class="banner" hidden>
+      <svg class="ic"><use href="#i-alert"/></svg>
+      <div><strong>Mode terbatas.</strong> Halaman dibuka tanpa server lokal Apsersa (atau via <code>file://</code>), sehingga multi-thread dimatikan. Jalankan <code>Mulai-Windows.bat</code> / <code>mulai.sh</code> agar semua fitur berjalan cepat.</div>
+    </div>
+
+    <!-- ================= HAPUS BACKGROUND ================= -->
+    <section class="panel" id="panel-bg" role="tabpanel" aria-labelledby="tab-bg">
+      <div class="panel__head">
+        <h1>Hapus background <em>kualitas HD</em></h1>
+        <p>Model AI RMBG-1.4 berjalan lokal. Mask disempurnakan dengan <i>guided filter</i> pada resolusi asli sehingga tepi rambut dan detail halus tetap tajam.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="bgDrop">
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas foto di sini</span>
+            <span class="drop__hint">atau <u>pilih file</u> · JPG, PNG, WEBP, AVIF · bisa banyak sekaligus · tempel dengan Ctrl+V</span>
+          </label>
+          <div class="results" id="bgResults" aria-live="polite"></div>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Pengaturan</h2>
+
+          <fieldset class="field">
+            <legend>Kehalusan tepi</legend>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="bgRefine" value="0" /><span>Mentah</span></label>
+              <label><input type="radio" name="bgRefine" value="1" checked /><span>HD</span></label>
+              <label><input type="radio" name="bgRefine" value="2" /><span>Ultra</span></label>
+            </div>
+            <p class="help">HD &amp; Ultra memakai foto asli sebagai panduan untuk merapikan tepi. Ultra lebih detail untuk rambut/bulu.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Latar hasil</legend>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="bgFill" value="transparent" checked /><span>Transparan</span></label>
+              <label><input type="radio" name="bgFill" value="color" /><span>Warna</span></label>
+            </div>
+            <div class="row" id="bgColorRow" hidden>
+              <input type="color" id="bgColor" value="#ffffff" aria-label="Warna latar" />
+              <div class="swatches">
+                <button type="button" data-c="#ffffff" style="--c:#fff" aria-label="Putih"></button>
+                <button type="button" data-c="#000000" style="--c:#000" aria-label="Hitam"></button>
+                <button type="button" data-c="#c7ff2e" style="--c:#c7ff2e" aria-label="Lime"></button>
+                <button type="button" data-c="#e11d48" style="--c:#e11d48" aria-label="Merah"></button>
+                <button type="button" data-c="#2563eb" style="--c:#2563eb" aria-label="Biru"></button>
+                <button type="button" data-c="#f1f5f9" style="--c:#f1f5f9" aria-label="Abu muda"></button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>Format unduhan</legend>
+            <div class="seg" role="radiogroup">
+              <label><input type="radio" name="bgFormat" value="png" checked /><span>PNG</span></label>
+              <label><input type="radio" name="bgFormat" value="webp" /><span>WEBP</span></label>
+            </div>
+          </fieldset>
+
+          <div class="side__foot">
+            <button class="btn btn--ghost" id="bgZip" type="button" disabled><svg class="ic"><use href="#i-archive"/></svg>Unduh semua (ZIP)</button>
+            <button class="btn btn--text" id="bgClear" type="button" disabled><svg class="ic"><use href="#i-trash"/></svg>Bersihkan</button>
+          </div>
+          <p class="help" id="bgEngine">Model belum dimuat (± 170 MB, dimuat sekali per sesi).</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= KOMPRES VIDEO ================= -->
+    <section class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
+      <div class="panel__head">
+        <h1>Kompres video <em>ke ukuran target</em></h1>
+        <p>Tentukan ukuran akhir (MB). Bitrate dihitung otomatis dari durasi, lalu video di-encode ulang dengan kualitas setinggi mungkin untuk ukuran tersebut.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="vDrop">
+            <input type="file" accept="video/*,.mkv,.mov" hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas video di sini</span>
+            <span class="drop__hint">atau <u>pilih file</u> · MP4, MOV, WEBM, MKV</span>
+          </label>
+
+          <div class="card vinfo" id="vInfo" hidden>
+            <div class="vinfo__head">
+              <div class="vinfo__name" id="vName">—</div>
+              <button class="iconbtn" id="vRemove" type="button" aria-label="Hapus video"><svg class="ic"><use href="#i-x"/></svg></button>
+            </div>
+            <dl class="stats" id="vStats"></dl>
+          </div>
+
+          <div class="card vout" id="vOut" hidden>
+            <div class="progress" id="vProg" hidden>
+              <div class="progress__row"><span id="vProgLabel">Menyiapkan…</span><span id="vProgPct" class="mono">0%</span></div>
+              <div class="bar"><div class="bar__fill" id="vBar"></div></div>
+              <div class="progress__row muted"><span id="vProgSub">&nbsp;</span><button class="btn btn--text btn--sm" id="vCancel" type="button">Batalkan</button></div>
+            </div>
+            <div id="vResult" hidden>
+              <video id="vPlayer" controls playsinline preload="metadata"></video>
+              <div class="vres">
+                <div>
+                  <div class="vres__size"><span id="vResSize">—</span> <span class="muted" id="vResFrom"></span></div>
+                  <div class="help" id="vResMeta"></div>
+                </div>
+                <a class="btn" id="vDownload" download><svg class="ic"><use href="#i-download"/></svg>Unduh video</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Target</h2>
+
+          <div class="field">
+            <label class="label" for="vTarget">Ukuran akhir</label>
+            <div class="inputgroup">
+              <input type="number" id="vTarget" min="1" step="0.5" value="25" inputmode="decimal" />
+              <span>MB</span>
+            </div>
+            <div class="presets" id="vPresets">
+              <button type="button" data-mb="8">8</button>
+              <button type="button" data-mb="10">10</button>
+              <button type="button" data-mb="16">16</button>
+              <button type="button" data-mb="25">25</button>
+              <button type="button" data-mb="50">50</button>
+              <button type="button" data-mb="100">100</button>
+            </div>
+            <p class="help" id="vTargetHelp">Pilih video untuk melihat estimasi.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Mesin encode</legend>
+            <div class="choice">
+              <label class="choice__item">
+                <input type="radio" name="vMode" value="fast" checked />
+                <span class="choice__body"><svg class="ic"><use href="#i-zap"/></svg><span><b>Cepat</b><small>GPU · WebCodecs · H.264/HEVC</small></span></span>
+              </label>
+              <label class="choice__item">
+                <input type="radio" name="vMode" value="x264" />
+                <span class="choice__body"><svg class="ic"><use href="#i-gem"/></svg><span><b>Kualitas maks</b><small>x264 · 2-pass · ukuran paling presisi</small></span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="vRes">Resolusi</label>
+            <select id="vRes">
+              <option value="auto" selected>Otomatis (rekomendasi)</option>
+              <option value="0">Asli</option>
+              <option value="2160">4K · 2160p</option>
+              <option value="1440">1440p</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="540">540p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="vAudio">Audio</label>
+            <select id="vAudio">
+              <option value="160">160 kbps (jernih)</option>
+              <option value="128" selected>128 kbps (standar)</option>
+              <option value="96">96 kbps</option>
+              <option value="64">64 kbps (hemat)</option>
+              <option value="0">Tanpa audio</option>
+            </select>
+          </div>
+
+          <div class="quality" id="vQuality" hidden>
+            <div class="quality__row"><span>Bitrate video</span><b class="mono" id="vBitrate">—</b></div>
+            <div class="quality__row"><span>Resolusi keluaran</span><b class="mono" id="vOutRes">—</b></div>
+            <div class="meter" aria-hidden="true"><span id="vMeter"></span></div>
+            <div class="quality__verdict" id="vVerdict">—</div>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="vStart" type="button" disabled><svg class="ic"><use href="#i-zap"/></svg>Kompres sekarang</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= UBAH FORMAT VIDEO ================= -->
+    <section class="panel" id="panel-vconv" role="tabpanel" aria-labelledby="tab-vconv" hidden>
+      <div class="panel__head">
+        <h1>Ubah format video <em>ke MP4 &amp; WMV</em></h1>
+        <p>MOV, MKV, WEBM, AVI, WMV, FLV, 3GP, MPEG, TS → MP4, serta MP4 → WMV. Bila video sudah H.264/AAC, MP4 dibuat dengan mengemas ulang tanpa encode, sehingga instan dan kualitasnya identik.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="vcDrop">
+            <input type="file" accept="video/*,.mkv,.mov,.avi,.wmv,.asf,.flv,.3gp,.mpg,.mpeg,.ts,.mts,.m2ts,.vob,.ogv,.f4v" multiple hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas video di sini</span>
+            <span class="drop__hint">atau <u>pilih file</u> · MP4, MOV, MKV, WEBM, AVI, WMV, FLV, 3GP, MPEG, TS · bisa banyak sekaligus</span>
+          </label>
+          <ul class="filelist" id="vcList" aria-live="polite"></ul>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Format tujuan</h2>
+
+          <fieldset class="field">
+            <legend class="sr-only">Format tujuan</legend>
+            <div class="seg seg--lg" role="radiogroup">
+              <label><input type="radio" name="vcFormat" value="mp4" checked /><span>MP4</span></label>
+              <label><input type="radio" name="vcFormat" value="wmv" /><span>WMV</span></label>
+            </div>
+            <p class="help" id="vcFormatHelp"></p>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="vcQuality">Kualitas (bila perlu encode ulang)</label>
+            <select id="vcQuality">
+              <option value="high">Tinggi (nyaris identik, file lebih besar)</option>
+              <option value="med" selected>Seimbang (disarankan)</option>
+              <option value="low">Hemat (file lebih kecil)</option>
+            </select>
+          </div>
+
+          <div class="side__foot">
+            <button class="btn btn--primary btn--block" id="vcStart" type="button" disabled><svg class="ic"><use href="#i-repeat"/></svg>Ubah format</button>
+            <button class="btn btn--ghost btn--block" id="vcCancel" type="button" hidden><svg class="ic"><use href="#i-x"/></svg>Batalkan</button>
+            <button class="btn btn--text" id="vcClear" type="button" disabled><svg class="ic"><use href="#i-trash"/></svg>Bersihkan</button>
+          </div>
+          <p class="help">Video diproses satu per satu. Encode ulang berjalan di CPU (ffmpeg) bila GPU tidak bisa dipakai, jadi bisa memakan waktu beberapa kali durasi video.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= KONVERSI GAMBAR ================= -->
+    <section class="panel" id="panel-img" role="tabpanel" aria-labelledby="tab-img" hidden>
+      <div class="panel__head">
+        <h1>Konversi gambar <em>ke WEBP &amp; AVIF</em></h1>
+        <p>JPG · JPEG · PNG → WEBP / AVIF, WEBP → AVIF, dan AVIF → WEBP. Encoder libwebp &amp; libavif (WASM) berjalan paralel di latar belakang.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="iDrop">
+            <input type="file" accept=".jpg,.jpeg,.png,.webp,.avif,image/jpeg,image/png,image/webp,image/avif" multiple hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas gambar di sini</span>
+            <span class="drop__hint">atau <u>pilih file</u> · JPG, JPEG, PNG, WEBP, AVIF · bisa banyak / satu folder</span>
+          </label>
+          <div class="summary" id="iSummary" hidden></div>
+          <ul class="filelist" id="iList" aria-live="polite"></ul>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Format keluaran</h2>
+
+          <fieldset class="field">
+            <legend class="sr-only">Format keluaran</legend>
+            <div class="seg seg--lg" role="radiogroup">
+              <label><input type="radio" name="iFormat" value="webp" checked /><span>WEBP</span></label>
+              <label><input type="radio" name="iFormat" value="avif" /><span>AVIF</span></label>
+            </div>
+            <p class="help" id="iFormatHelp"></p>
+          </fieldset>
+
+          <div class="field">
+            <div class="label label--row"><label for="iQuality">Kualitas</label><output id="iQualityOut" class="mono">82</output></div>
+            <input type="range" id="iQuality" min="1" max="100" value="82" />
+            <p class="help">Disarankan: WEBP 80–85, AVIF 60–70 (tampilan nyaris identik, ukuran jauh lebih kecil).</p>
+          </div>
+
+          <div class="field" id="iSpeedField" hidden>
+            <label class="label" for="iSpeed">Kecepatan encode AVIF</label>
+            <select id="iSpeed">
+              <option value="8">Cepat</option>
+              <option value="6" selected>Seimbang</option>
+              <option value="3">Terbaik (lambat)</option>
+            </select>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="iLossless" />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Lossless (tanpa kehilangan kualitas)</span>
+          </label>
+
+          <div class="side__foot">
+            <button class="btn btn--primary btn--block" id="iStart" type="button" disabled><svg class="ic"><use href="#i-zap"/></svg>Konversi</button>
+            <button class="btn btn--ghost" id="iZip" type="button" disabled><svg class="ic"><use href="#i-archive"/></svg>Unduh semua (ZIP)</button>
+            <button class="btn btn--text" id="iClear" type="button" disabled><svg class="ic"><use href="#i-trash"/></svg>Bersihkan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= KOMPRES FILE ================= -->
+    <section class="panel" id="panel-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+      <div class="panel__head">
+        <h1>Kompres file <em>ke ukuran target</em></h1>
+        <p>Foto &amp; PDF diperkecil hingga ukuran yang Anda tentukan, misalnya untuk batas upload formulir (200 KB, 1 MB, 2 MB). Kualitas tertinggi yang masih muat dicari otomatis.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="cDrop">
+            <input type="file" accept=".jpg,.jpeg,.png,.webp,.avif,.pdf,image/jpeg,image/png,image/webp,image/avif,application/pdf" multiple hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas foto atau PDF di sini</span>
+            <span class="drop__hint">atau <u>pilih file</u> · JPG, PNG, WEBP, AVIF, PDF · bisa banyak sekaligus</span>
+          </label>
+          <div class="summary" id="cSummary" hidden></div>
+          <ul class="filelist" id="cList" aria-live="polite"></ul>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Target</h2>
+
+          <div class="field">
+            <label class="label" for="cTarget">Ukuran maksimal per file</label>
+            <div class="inputgroup">
+              <input type="number" id="cTarget" min="1" step="1" value="500" inputmode="decimal" />
+              <select id="cUnit" aria-label="Satuan"><option>KB</option><option>MB</option></select>
+            </div>
+            <div class="presets presets--3" id="cPresets">
+              <button type="button" data-v="100" data-u="KB">100 KB</button>
+              <button type="button" data-v="200" data-u="KB">200 KB</button>
+              <button type="button" data-v="500" data-u="KB">500 KB</button>
+              <button type="button" data-v="1" data-u="MB">1 MB</button>
+              <button type="button" data-v="2" data-u="MB">2 MB</button>
+              <button type="button" data-v="5" data-u="MB">5 MB</button>
+            </div>
+            <p class="help" id="cTargetHelp"></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="cImgFmt">Format foto hasil</label>
+            <select id="cImgFmt">
+              <option value="auto" selected>Otomatis (JPG tetap JPG)</option>
+              <option value="jpg">JPG (paling kompatibel)</option>
+              <option value="webp">WEBP (lebih kecil)</option>
+            </select>
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="cScale" checked />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span>Boleh perkecil resolusi bila perlu</span>
+          </label>
+
+          <p class="help">PDF dioptimasi tanpa rugi lebih dulu. Bila masih terlalu besar, halaman dirender ulang sebagai gambar (teks tidak bisa diseleksi lagi).</p>
+
+          <div class="side__foot">
+            <button class="btn btn--primary btn--block" id="cStart" type="button" disabled><svg class="ic"><use href="#i-shrink"/></svg>Kompres</button>
+            <button class="btn btn--ghost" id="cZip" type="button" disabled><svg class="ic"><use href="#i-archive"/></svg>Unduh semua (ZIP)</button>
+            <button class="btn btn--text" id="cClear" type="button" disabled><svg class="ic"><use href="#i-trash"/></svg>Bersihkan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= KONVERSI DOKUMEN ================= -->
+    <section class="panel" id="panel-doc" role="tabpanel" aria-labelledby="tab-doc" hidden>
+      <div class="panel__head">
+        <h1>Konversi dokumen <em>PDF &amp; Word</em></h1>
+        <p>Gabungkan gambar menjadi satu PDF, ubah Word (.docx) ke PDF, atau PDF ke Word yang bisa diedit. Semua diproses di perangkat Anda.</p>
+      </div>
+
+      <div class="grid">
+        <div class="col-main">
+          <label class="drop" id="dDrop">
+            <input type="file" multiple hidden />
+            <span class="drop__icon"><svg class="ic"><use href="#i-upload"/></svg></span>
+            <span class="drop__title">Tarik &amp; lepas file di sini</span>
+            <span class="drop__hint"></span>
+          </label>
+
+          <div class="card dres" id="dResult" hidden>
+            <div style="min-width:0">
+              <div class="fitem__name" id="dResName">—</div>
+              <div class="help" id="dResMeta"></div>
+            </div>
+            <div class="fitem__actions">
+              <a class="btn btn--ghost btn--sm" id="dResOpen" target="_blank" rel="noopener"><svg class="ic"><use href="#i-external"/></svg>Lihat</a>
+              <a class="btn btn--sm" id="dResDl" download><svg class="ic"><use href="#i-download"/></svg>Unduh PDF</a>
+            </div>
+          </div>
+
+          <ul class="filelist" id="dListImg" aria-live="polite"></ul>
+          <ul class="filelist" id="dListWord" aria-live="polite" hidden></ul>
+          <ul class="filelist" id="dListPdf" aria-live="polite" hidden></ul>
+        </div>
+
+        <aside class="col-side card">
+          <h2 class="side__title">Jenis konversi</h2>
+
+          <fieldset class="field">
+            <legend class="sr-only">Jenis konversi</legend>
+            <div class="choice">
+              <label class="choice__item">
+                <input type="radio" name="dMode" value="img2pdf" checked />
+                <span class="choice__body"><svg class="ic"><use href="#i-image"/></svg><span><b>Gambar → PDF</b><small>JPG, PNG, WEBP, AVIF · digabung</small></span></span>
+              </label>
+              <label class="choice__item">
+                <input type="radio" name="dMode" value="word2pdf" />
+                <span class="choice__body"><svg class="ic"><use href="#i-printer"/></svg><span><b>Word → PDF</b><small>.DOCX · teks tetap tajam</small></span></span>
+              </label>
+              <label class="choice__item">
+                <input type="radio" name="dMode" value="pdf2word" />
+                <span class="choice__body"><svg class="ic"><use href="#i-swap"/></svg><span><b>PDF → Word</b><small>.DOCX · bisa diedit</small></span></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="optgroup" id="dOptImg">
+            <div class="field">
+              <label class="label" for="dPage">Ukuran halaman</label>
+              <select id="dPage">
+                <option value="fit">Sesuai gambar</option>
+                <option value="a4" selected>A4</option>
+                <option value="f4">F4 / Folio</option>
+                <option value="letter">Letter</option>
+                <option value="legal">Legal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="dFit">Posisi gambar</label>
+              <select id="dFit">
+                <option value="contain" selected>Penuhi halaman</option>
+                <option value="original">Ukuran asli (diperkecil bila tidak muat)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="dMargin">Margin</label>
+              <select id="dMargin">
+                <option value="0">Tanpa margin</option>
+                <option value="10" selected>Kecil (1 cm)</option>
+                <option value="20">Sedang (2 cm)</option>
+              </select>
+            </div>
+            <p class="help">Orientasi otomatis mengikuti gambar. Urutan halaman = urutan daftar (atur dengan tombol ▲▼). JPG &amp; PNG disisipkan tanpa kompres ulang.</p>
+          </div>
+
+          <div class="optgroup" id="dOptWord" hidden>
+            <p class="help">Dokumen ditata ulang di browser, lalu dialog cetak terbuka. Pilih <b>Tujuan: Simpan sebagai PDF</b> (Save as PDF) lalu klik <b>Simpan</b>. Teks hasilnya tetap tajam &amp; bisa diseleksi.</p>
+            <p class="help">Font yang dipakai dokumen sebaiknya terpasang di komputer ini agar tampilannya sama.</p>
+          </div>
+
+          <div class="optgroup" id="dOptPdf" hidden>
+            <fieldset class="field">
+              <legend>Mode</legend>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="dP2W" value="text" checked /><span>Bisa diedit</span></label>
+                <label><input type="radio" name="dP2W" value="image" /><span>Tampilan persis</span></label>
+              </div>
+              <p class="help"><b>Bisa diedit</b>: teks, ukuran huruf, tebal/miring &amp; perataan disusun ulang jadi paragraf Word. <b>Tampilan persis</b>: tiap halaman menjadi gambar (cocok untuk PDF scan).</p>
+            </fieldset>
+          </div>
+
+          <div class="side__foot">
+            <button class="btn btn--primary btn--block" id="dStart" type="button" disabled><svg class="ic"><use href="#i-zap"/></svg>Konversi</button>
+            <button class="btn btn--ghost" id="dZip" type="button" disabled hidden><svg class="ic"><use href="#i-archive"/></svg>Unduh semua (ZIP)</button>
+            <button class="btn btn--text" id="dClear" type="button" disabled><svg class="ic"><use href="#i-trash"/></svg>Bersihkan</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Apsersa v1.3 · Semua proses berjalan di browser Anda — tidak ada file yang dikirim ke internet.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
